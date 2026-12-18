@@ -1,0 +1,27 @@
+name: test
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: koine-check
+      # the koine the tests read, whole: its history and its generation tags
+      - uses: actions/checkout@v4
+        with:
+          repository: OpenKoine/koine-grammar
+          path: koine-grammar
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e .
+        working-directory: koine-check
+      - run: python -m unittest discover -s tests
+        working-directory: koine-check
+        env:
+          KOINE_GRAMMAR_ROOT: ${{ github.workspace }}/koine-grammar

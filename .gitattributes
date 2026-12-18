@@ -1,0 +1,7 @@
+# Line endings: LF everywhere, so diffs and hashes agree across machines.
+* text=auto eol=lf
+*.md   text eol=lf
+*.yml  text eol=lf
+*.py   text eol=lf
+*.toml text eol=lf
+*.pyc binary

@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "koine-check"
+dynamic = ["version"]
+description = "The checker a koine is read and held by: schema and manifest readers, parser, builder, traversal, linter, close gate and normalizer."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+authors = [{ name = "OpenKoine Foundation, Inc." }]
+dependencies = [
+  "pyyaml>=6",
+]
+
+[project.scripts]
+koine-lint = "koine_check.lint:main"
+koine-build = "koine_check.build:main"
+koine-gate = "koine_check.gate:main"
+koine-traverse = "koine_check.traverse:main"
+koine-normalize = "koine_check.normalize:main"
+
+[project.urls]
+Homepage = "https://github.com/OpenKoine/koine-check"
+Grammar = "https://github.com/OpenKoine/koine-grammar"
+
+[tool.setuptools.dynamic]
+version = { attr = "koine_check.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
